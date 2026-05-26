@@ -1,0 +1,14 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    .container{
+        display: grid;
+        grid-template-areas: 
+            "header header header"
+            "aside section section"
+            "footer footer footer";
+            row-gap: 10px;
+            column-gap:30px;
+    }
