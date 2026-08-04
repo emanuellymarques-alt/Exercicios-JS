@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capturando Valores por ID</title>
+</head>
+<body>
+    <input type="text" id="entrada" onkeyup="mostrarValor()">
+    <input type="text" id="saida" disabled="disabled">
+    <script>
+        function mostrarValor() {
+            var texto = document.getElementById('entrada').value; // Captura o valor do input com id "entrada"
+            console.log(texto);
+            document.getElementById('saida').value = texto; //enviando valor
+        }
+    </script>
+</body>
+</html>

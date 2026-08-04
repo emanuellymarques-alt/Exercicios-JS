@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bhaskara</title>
+</head>
+<body>
+
+<script>
+
+    var a = parseFloat(prompt("Digite o valor de A:"));
+    var b = parseFloat(prompt("Digite o valor de B:"));
+    var c = parseFloat(prompt("Digite o valor de C:"));
+
+    var delta = (b * b) - (4 * a * c);
+
+    if (a == 0 || delta < 0) {
+        document.write("Impossível calcular");
+    } else {
+        var r1 = (-b + Math.sqrt(delta)) / (2 * a);
+        var r2 = (-b - Math.sqrt(delta)) / (2 * a);
+
+        document.write("R1: " + r1 + "<br>");
+        document.write("R2: " + r2);
+    }
+
+</script>
+
+</body>
+</html>
