@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 07 - Carrinho de compras</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho de Compras</title>
+
+
+    <h1>Sistema de Carrinho de Compras</h1>
+
+    <label>Fruta:</label>
+    <input type="text" id="fruta" placeholder="Ex: Maçã">
+    <br><br>
+
+    <label>Quantidade:</label>
+    <input type="number" id="quantidade" placeholder="Ex: 5">
+    <br><br>
+
+    <label>Valor Unitário:</label>
+    <input type="number" id="valor" placeholder="Ex: 2.50">
+    <br><br>
+
+    <button onclick="adicionarCarrinho()">Adicionar ao Carrinho</button>
+
+    <h2>Resumo do Carrinho:</h2>
+
+    <textarea id="resumo" rows="10" cols="50">Seu carrinho está vazio...</textarea>
+
+    <script src="script.js"></script>
+
+
+    <script>let carrinho = [];
+
+function adicionarCarrinho() {
+
+    let fruta = document.getElementById("fruta").value;
+    let quantidade = Number(document.getElementById("quantidade").value);
+    let valor = Number(document.getElementById("valor").value);
+
+    if (fruta === "" || quantidade <= 0 || valor <= 0) {
+        alert("Preencha todos os campos corretamente!");
+        return;
+    }
+
+    // Adiciona o produto ao carrinho
+    carrinho.push({
+        fruta: fruta,
+        quantidade: quantidade,
+        valor: valor
+    });
+
+    mostrarCarrinho();
+
+    // Limpa os campos
+    document.getElementById("fruta").value = "";
+    document.getElementById("quantidade").value = "";
+    document.getElementById("valor").value = "";
+}
+
+
+function mostrarCarrinho() {
+
+    let resumo = "";
+
+    // LAÇO DE REPETIÇÃO
+    for (let i = 0; i < carrinho.length; i++) {
+
+        let produto = carrinho[i];
+
+        let total = produto.quantidade * produto.valor;
+
+        resumo +=
+            "Fruta: " + produto.fruta +
+            " | Quantidade: " + produto.quantidade +
+            " | Valor unitário: R$ " + produto.valor.toFixed(2) +
+            " | Total: R$ " + total.toFixed(2) +
+            "\n";
+    }
+
+    document.getElementById("resumo").value = resumo;
+}</script>
+</body>
+</html>
